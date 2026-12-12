@@ -15,7 +15,9 @@ document.addEventListener("DOMContentLoaded", async () => {
    *      → ../components/
    */
 
-  const BASE_PATH = window.location.pathname.includes("/pages/") ? "../" : "";
+  const BASE_PATH =
+    document.documentElement.dataset.base ??
+    (window.location.pathname.includes("/pages/") ? "../" : "");
 
   /* =====================================================
        PAGE CONTENT FIRST

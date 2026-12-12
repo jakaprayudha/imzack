@@ -68,63 +68,33 @@ function initNavbar() {
 
 function resolveNavbarPaths() {
   /*
-   * Check current location.
-   *
-   * ROOT:
-   * /index.html
-   *
-   * PAGES:
-   * /pages/about.html
+   * Every link is built from the site root:
+   *   /index.html        -> root ""
+   *   /pages/about.html  -> root "../"
+   *   404.html sets <html data-base="/"> so it works at any URL depth.
    */
 
-  const isPages = window.location.pathname.includes("/pages/");
-
-  /*
-   * Home
-   */
-
-  const homePath = isPages ? "../index.html" : "index.html";
+  const root =
+    document.documentElement.dataset.base ??
+    (window.location.pathname.includes("/pages/") ? "../" : "");
 
   document.querySelectorAll("[data-home-link]").forEach((link) => {
-    link.setAttribute("href", homePath);
+    link.setAttribute("href", `${root}index.html`);
   });
-
-  /*
-   * Internal pages
-   */
 
   document.querySelectorAll("[data-page]").forEach((link) => {
-    const page = link.dataset.page;
-
-    if (!page) {
-      return;
+    if (link.dataset.page) {
+      link.setAttribute("href", `${root}pages/${link.dataset.page}.html`);
     }
-
-    const pagePath = isPages ? `${page}.html` : `pages/${page}.html`;
-
-    link.setAttribute("href", pagePath);
   });
 
-  /*
-   * Generic root-relative links (footer etc.):
-   * data-root-link="pages/about.html#experience"
-   */
-
+  /* Footer etc.: data-root-link="pages/about.html#experience" */
   document.querySelectorAll("[data-root-link]").forEach((link) => {
-    link.setAttribute(
-      "href",
-      (isPages ? "../" : "") + link.dataset.rootLink,
-    );
+    link.setAttribute("href", root + link.dataset.rootLink);
   });
-
-  /*
-   * Contact
-   */
 
   document.querySelectorAll("[data-contact-link]").forEach((link) => {
-    const contactPath = isPages ? "contact.html" : "pages/contact.html";
-
-    link.setAttribute("href", contactPath);
+    link.setAttribute("href", `${root}pages/contact.html`);
   });
 }
 

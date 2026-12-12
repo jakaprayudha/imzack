@@ -1,0 +1,55 @@
+# =========================================================
+# imzack.id — Hostinger (LiteSpeed / Apache-compatible)
+# =========================================================
+
+Options -Indexes
+
+# ---------------------------------------------------------
+# Hide repository internals deployed by Hostinger Git
+# (.git, .github, scripts, docs) — respond 404.
+# ---------------------------------------------------------
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule (^|/)\.(git|github)(/|$) - [R=404,L]
+  RewriteRule ^scripts(/|$) - [R=404,L]
+  RewriteRule ^(README|note)\.md$ - [R=404,L]
+</IfModule>
+
+<FilesMatch "^\.">
+  Require all denied
+</FilesMatch>
+
+# ---------------------------------------------------------
+# Custom 404 page (uses absolute paths, works at any depth)
+# ---------------------------------------------------------
+ErrorDocument 404 /404.html
+
+# ---------------------------------------------------------
+# Compression
+# ---------------------------------------------------------
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript application/json image/svg+xml
+</IfModule>
+
+# ---------------------------------------------------------
+# Browser caching
+# Images rarely change -> 30 days. CSS/JS/HTML have no
+# version hash in their names, so they revalidate quickly
+# and visitors get new deploys right away.
+# ---------------------------------------------------------
+<IfModule mod_headers.c>
+  <FilesMatch "\.(webp|png|jpe?g|gif|svg|ico|woff2?|pdf)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+
+  <FilesMatch "\.(css|js)$">
+    Header set Cache-Control "public, max-age=3600, must-revalidate"
+  </FilesMatch>
+
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
