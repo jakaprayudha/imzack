@@ -181,11 +181,11 @@
   }
 
   .hero-floating-card strong {
-    font-size: 10px;
+    font-size: 0.7rem;
   }
 
   .hero-floating-card small {
-    font-size: 9px;
+    font-size: 0.7rem;
   }
 }
 
@@ -330,7 +330,7 @@
     width: 52px;
     height: 52px;
 
-    font-size: 0.65rem;
+    font-size: 0.7rem;
   }
 
   .ai-node-1 {
@@ -455,7 +455,7 @@
     top: 9px;
     left: 12px;
 
-    font-size: 0.58rem;
+    font-size: 0.7rem;
   }
 
   .architecture-node {
@@ -466,7 +466,7 @@
 
     padding: 9px 6px;
 
-    font-size: 0.65rem;
+    font-size: 0.7rem;
 
     border-radius: 8px;
   }
@@ -581,7 +581,7 @@
   .product-category {
     margin-bottom: 10px;
 
-    font-size: 0.65rem;
+    font-size: 0.7rem;
   }
 
   .product-title {
@@ -759,7 +759,7 @@
 
 @media (max-width: 600px) {
   .hero {
-    padding-top: 80px;
+    padding-top: calc(var(--header-height) + 28px);
     padding-bottom: 100px;
   }
 
@@ -768,7 +768,7 @@
   }
 
   .hero-status {
-    font-size: 0.62rem;
+    font-size: 0.7rem;
 
     padding: 6px 11px;
   }
@@ -839,11 +839,11 @@
   }
 
   .hero-floating-card strong {
-    font-size: 0.65rem;
+    font-size: 0.7rem;
   }
 
   .hero-floating-card small {
-    font-size: 0.54rem;
+    font-size: 0.7rem;
   }
 
   .hero-scroll {
@@ -857,7 +857,7 @@
 
 @media (max-width: 400px) {
   .hero {
-    padding-top: 70px;
+    padding-top: calc(var(--header-height) + 24px);
   }
 
   .hero-title {
@@ -991,7 +991,7 @@
   }
 
   .stat-label {
-    font-size: 0.57rem;
+    font-size: 0.7rem;
 
     letter-spacing: 0.05em;
   }
@@ -1104,7 +1104,7 @@
 
     padding: 0 8px;
 
-    font-size: 0.58rem;
+    font-size: 0.7rem;
   }
 }
 
@@ -1239,7 +1239,7 @@
   .journal-category {
     margin-bottom: 18px;
 
-    font-size: 0.58rem;
+    font-size: 0.7rem;
   }
 
   .journal-card h3 {

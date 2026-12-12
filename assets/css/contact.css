@@ -199,7 +199,7 @@
 
   font-family: var(--font-mono);
 
-  font-size: 0.48rem;
+  font-size: 0.7rem;
 
   text-transform: uppercase;
 
@@ -243,7 +243,7 @@
 
   font-family: var(--font-mono);
 
-  font-size: 0.5rem;
+  font-size: 0.7rem;
 
   text-transform: uppercase;
 
@@ -271,7 +271,7 @@
 
   font-family: var(--font-mono);
 
-  font-size: 0.5rem;
+  font-size: 0.7rem;
 
   transition: all var(--transition-normal);
 }
@@ -315,7 +315,7 @@
 
   font-family: var(--font-mono);
 
-  font-size: 0.55rem;
+  font-size: 0.7rem;
 }
 
 .contact-form-header h2 {
@@ -349,7 +349,7 @@
 
   font-family: var(--font-mono);
 
-  font-size: 0.53rem;
+  font-size: 0.7rem;
 
   text-transform: uppercase;
 
@@ -428,7 +428,7 @@
 
   color: #fca5a5;
 
-  font-size: 0.56rem;
+  font-size: var(--font-size-xs);
 }
 
 .contact-submit-btn {
@@ -454,7 +454,9 @@
 
   font-family: var(--font-mono);
 
-  font-size: 0.53rem;
+  font-size: var(--font-size-xs);
+
+  line-height: 1.6;
 }
 
 .contact-form-status.success {
@@ -516,7 +518,7 @@
 
   font-family: var(--font-mono);
 
-  font-size: 0.55rem;
+  font-size: 0.7rem;
 }
 
 .contact-service-icon {

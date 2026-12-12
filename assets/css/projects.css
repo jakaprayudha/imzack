@@ -159,7 +159,7 @@
 
   font-family: var(--font-mono);
 
-  font-size: 0.58rem;
+  font-size: 0.7rem;
 
   text-transform: uppercase;
 
@@ -215,7 +215,7 @@
 
   font-family: var(--font-mono);
 
-  font-size: 0.59rem;
+  font-size: 0.7rem;
 
   cursor: pointer;
 
@@ -338,7 +338,7 @@
 
   font-family: var(--font-mono);
 
-  font-size: 0.53rem;
+  font-size: 0.7rem;
 
   text-transform: uppercase;
 
@@ -350,7 +350,7 @@
 
   font-family: var(--font-mono);
 
-  font-size: 0.58rem;
+  font-size: 0.7rem;
 }
 
 .project-showcase-content h3 {
@@ -396,7 +396,7 @@
 
   font-family: var(--font-mono);
 
-  font-size: 0.5rem;
+  font-size: 0.7rem;
 }
 
 /* =========================================================
@@ -500,7 +500,7 @@
 
   font-family: var(--font-mono);
 
-  font-size: 0.6rem;
+  font-size: 0.7rem;
 }
 
 .project-process-card h3 {
@@ -723,7 +723,7 @@
 
     padding: 10px 7px;
 
-    font-size: 0.52rem;
+    font-size: 0.7rem;
   }
 
   .project-showcase-content {
@@ -785,7 +785,7 @@
   }
 
   .project-filters .filter-btn {
-    font-size: 0.48rem;
+    font-size: 0.7rem;
 
     padding: 9px 5px;
   }
@@ -817,4 +817,20 @@
   opacity: 0;
 
   transform: translateY(8px);
+}
+
+/* Link under project cards (homepage featured projects) */
+
+.project-showcase-link {
+  display: inline-flex;
+
+  margin-top: var(--space-5);
+
+  color: var(--color-primary);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+}
+
+.project-showcase-link:hover {
+  color: var(--color-primary-hover);
 }

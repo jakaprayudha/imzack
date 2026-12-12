@@ -191,7 +191,7 @@
 
   font-family: var(--font-mono);
 
-  font-size: 0.65rem;
+  font-size: 0.7rem;
 }
 
 .expertise-category {
@@ -203,7 +203,7 @@
 
   font-family: var(--font-mono);
 
-  font-size: 0.58rem;
+  font-size: 0.7rem;
 
   letter-spacing: 0.1em;
 }
@@ -253,7 +253,7 @@
 
   font-family: var(--font-mono);
 
-  font-size: 0.56rem;
+  font-size: 0.7rem;
 }
 
 /* =========================================================
@@ -335,7 +335,7 @@
 
   font-family: var(--font-mono);
 
-  font-size: 0.6rem;
+  font-size: 0.7rem;
 }
 
 .capability-item strong {
@@ -381,7 +381,7 @@
 
   font-family: var(--font-mono);
 
-  font-size: 0.58rem;
+  font-size: 0.7rem;
 
   letter-spacing: 0.1em;
 }
@@ -475,7 +475,7 @@
 
   font-family: var(--font-mono);
 
-  font-size: 0.57rem;
+  font-size: 0.7rem;
 
   letter-spacing: 0.1em;
 }
@@ -501,7 +501,7 @@
 
   font-family: var(--font-mono);
 
-  font-size: 0.58rem;
+  font-size: 0.7rem;
 }
 
 /* =========================================================
@@ -748,7 +748,7 @@
 
     padding: 12px 10px;
 
-    font-size: 0.65rem;
+    font-size: 0.7rem;
   }
 
   .architecture-arrow {
@@ -760,7 +760,7 @@
   }
 
   .technology-items span {
-    font-size: 0.54rem;
+    font-size: 0.7rem;
   }
 
   .expertise-cta {
@@ -794,7 +794,7 @@
   .architecture-expertise-node {
     min-width: 90px;
 
-    font-size: 0.6rem;
+    font-size: 0.7rem;
   }
 }
 

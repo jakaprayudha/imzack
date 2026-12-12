@@ -106,6 +106,18 @@ function resolveNavbarPaths() {
   });
 
   /*
+   * Generic root-relative links (footer etc.):
+   * data-root-link="pages/about.html#experience"
+   */
+
+  document.querySelectorAll("[data-root-link]").forEach((link) => {
+    link.setAttribute(
+      "href",
+      (isPages ? "../" : "") + link.dataset.rootLink,
+    );
+  });
+
+  /*
    * Contact
    */
 

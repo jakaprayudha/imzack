@@ -103,7 +103,7 @@
 
   font-family: var(--font-mono);
 
-  font-size: 0.5rem;
+  font-size: 0.7rem;
 }
 
 /* =========================================================
@@ -195,7 +195,7 @@
 
   font-family: var(--font-mono);
 
-  font-size: 0.55rem;
+  font-size: 0.7rem;
 }
 
 .article-visual-center {
@@ -253,7 +253,7 @@
 
   font-family: var(--font-mono);
 
-  font-size: 0.51rem;
+  font-size: 0.7rem;
 
   text-transform: uppercase;
 
@@ -311,7 +311,7 @@
 
   font-family: var(--font-mono);
 
-  font-size: 0.5rem;
+  font-size: 0.7rem;
 }
 
 .featured-article-content .btn {
@@ -363,7 +363,7 @@
 
   font-family: var(--font-mono);
 
-  font-size: 0.5rem;
+  font-size: 0.7rem;
 
   transition: all var(--transition-normal);
 }
@@ -452,7 +452,7 @@
 
   font-family: var(--font-mono);
 
-  font-size: 0.53rem;
+  font-size: 0.7rem;
 }
 
 .article-card-code {
@@ -466,7 +466,7 @@
 
   font-family: var(--font-mono);
 
-  font-size: 0.48rem;
+  font-size: 0.7rem;
 }
 
 .article-card-symbol {
@@ -504,7 +504,7 @@
 }
 
 .article-card-content .article-meta span {
-  font-size: 0.48rem;
+  font-size: 0.7rem;
 }
 
 .article-card-content h3 {
@@ -548,7 +548,7 @@
 
   font-family: var(--font-mono);
 
-  font-size: 0.48rem;
+  font-size: 0.7rem;
 }
 
 /* =========================================================
@@ -574,7 +574,7 @@
 
   font-family: var(--font-mono);
 
-  font-size: 0.6rem;
+  font-size: 0.7rem;
 }
 
 /* =========================================================
@@ -648,7 +648,7 @@
 
   font-family: var(--font-mono);
 
-  font-size: 0.5rem;
+  font-size: 0.7rem;
 }
 
 .writing-principles strong {

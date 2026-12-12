@@ -14,6 +14,19 @@
 
     <title>About — Zack | Software Engineer</title>
 
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#070a0f" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="About — Zack | Software Engineer" />
+    <meta property="og:description" content="About Zack — Software Engineer building scalable software, intelligent systems, and enterprise digital solutions." />
+    <meta name="twitter:card" content="summary_large_image" />
+
     <!-- =====================================================
          CSS
          ===================================================== -->
@@ -31,15 +44,15 @@
     <!-- About page specific CSS -->
 
     <link rel="stylesheet" href="../assets/css/about.css" />
+
+    <!-- JavaScript (deferred: never blocks rendering) -->
+    <script src="../assets/js/navbar.js" defer></script>
+    <script src="../assets/js/animation.js" defer></script>
+    <script src="../assets/js/image-skeleton.js" defer></script>
+    <script src="../assets/js/app.js" defer></script>
   </head>
 
   <body>
-    <!-- =====================================================
-         LOADER
-         ===================================================== -->
-
-    <div id="component-loader"></div>
-
     <!-- =====================================================
          NAVBAR
          ===================================================== -->
@@ -67,7 +80,7 @@
 
                 <span class="text-gradient"> Software Engineer </span>
 
-                based Indonesia.
+                based in Indonesia.
               </h1>
 
               <p class="about-hero-description">
@@ -106,9 +119,11 @@
 
                 <div class="about-image-frame">
                   <img
-                    src="../assets/img/profile/profile.png"
+                    src="../assets/img/profile/profile.webp"
                     alt="Zack Prayudha — Software Engineer"
-                    loading="eager"
+                    width="720"
+                    height="856"
+                    fetchpriority="high"
                     decoding="async"
                   />
                 </div>
@@ -175,7 +190,7 @@
          PROFESSIONAL PROFILE
          ===================================================== -->
 
-      <section class="section about-professional section-secondary">
+      <section class="section about-professional section-secondary" id="experience">
         <div class="container">
           <div class="section-header fade-up">
             <span class="section-label"> Professional Profile </span>
@@ -317,7 +332,7 @@
          GOVERNMENT & PROFESSIONAL EXPERIENCE
          ===================================================== -->
 
-      <section class="section government-section">
+      <section class="section government-section" id="engagement">
         <div class="container">
           <div class="section-header fade-up">
             <span class="section-label"> Professional Engagement </span>
@@ -393,7 +408,7 @@
          CERTIFICATIONS
          ===================================================== -->
 
-      <section class="section certification-section section-secondary">
+      <section class="section certification-section section-secondary" id="certifications">
         <div class="container">
           <div class="section-header fade-up">
             <span class="section-label"> Certifications </span>
@@ -437,7 +452,7 @@
          EDUCATION
          ===================================================== -->
 
-      <section class="section education-section">
+      <section class="section education-section" id="education">
         <div class="container">
           <div class="education-layout">
             <div class="education-heading fade-up">
@@ -513,25 +528,5 @@
          ===================================================== -->
 
     <div id="component-footer"></div>
-
-    <!-- =====================================================
-         JAVASCRIPT
-         ===================================================== -->
-
-    <script src="../assets/js/navbar.js"></script>
-
-    <script src="../assets/js/animation.js"></script>
-
-    <script src="../assets/js/counter.js"></script>
-
-    <script src="../assets/js/projects.js"></script>
-
-    <script src="../assets/js/filter.js"></script>
-
-    <script src="../assets/js/contact.js"></script>
-
-    <script src="../assets/js/image-skeleton.js"></script>
-
-    <script src="../assets/js/app.js"></script>
   </body>
 </html>

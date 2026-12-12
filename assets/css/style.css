@@ -827,7 +827,7 @@ ol {
 
   font-family: var(--font-mono);
 
-  font-size: 0.65rem;
+  font-size: 0.7rem;
   font-weight: 600;
 
   letter-spacing: 0.12em;
@@ -1833,7 +1833,7 @@ ol {
 
   color: var(--color-text-muted);
 
-  font-size: 0.62rem;
+  font-size: 0.7rem;
 
   line-height: 1.4;
 }
@@ -2502,7 +2502,7 @@ ol {
 
   font-family: var(--font-mono);
 
-  font-size: 0.62rem;
+  font-size: 0.7rem;
 
   font-weight: 500;
 
@@ -2755,7 +2755,7 @@ ol {
 
   font-family: var(--font-mono);
 
-  font-size: 0.62rem;
+  font-size: 0.7rem;
 
   font-weight: 600;
 
@@ -3677,4 +3677,163 @@ ol {
   opacity: 1;
 
   visibility: visible;
+}
+
+/* =========================================================
+   ANCHOR OFFSET
+   Keeps #section targets clear of the fixed navbar.
+   ========================================================= */
+
+[id] {
+  scroll-margin-top: calc(var(--header-height) + var(--space-4));
+}
+
+/* =========================================================
+   HOME — EXPERIENCE & CREDENTIALS
+   ========================================================= */
+
+.credentials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-6);
+
+  margin-top: var(--space-6);
+}
+
+.credential-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.credential-label {
+  color: var(--color-primary);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.credential-list {
+  display: grid;
+  gap: var(--space-4);
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.credential-list li {
+  display: grid;
+  gap: 2px;
+
+  padding-left: var(--space-4);
+
+  border-left: 2px solid var(--color-border);
+}
+
+.credential-list strong {
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+}
+
+.credential-list span {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  line-height: 1.5;
+}
+
+.credential-card .project-link {
+  margin-top: auto;
+}
+
+.credential-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.credential-badges span {
+  padding: 5px 10px;
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+
+  color: var(--color-text-secondary);
+  background: rgba(255, 255, 255, 0.025);
+
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+}
+
+.credential-highlight {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+
+  margin-top: auto;
+  padding: var(--space-4) var(--space-5);
+
+  border: 1px solid var(--color-border-hover);
+  border-radius: var(--radius-md);
+
+  background: rgba(56, 189, 248, 0.06);
+}
+
+.credential-highlight strong {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-3xl);
+  line-height: 1;
+
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.credential-highlight span {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  line-height: 1.5;
+}
+
+@media (max-width: 1100px) {
+  .credentials-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .credentials-grid .credential-card:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 768px) {
+  .credentials-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================================
+   "COMING SOON" MARKER (unpublished articles)
+   ========================================================= */
+
+.coming-soon {
+  width: fit-content;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+
+  padding: 4px 10px;
+
+  border: 1px dashed var(--color-border-hover);
+  border-radius: var(--radius-full);
+
+  color: var(--color-text-muted);
+
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }

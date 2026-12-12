@@ -218,7 +218,7 @@
 
   font-family: var(--font-mono);
 
-  font-size: 0.48rem;
+  font-size: 0.7rem;
 }
 
 .terminal-body {
@@ -236,7 +236,7 @@
 
   font-family: var(--font-mono);
 
-  font-size: 0.53rem;
+  font-size: 0.7rem;
 
   line-height: 1.5;
 }
@@ -298,7 +298,7 @@
 
   font-family: var(--font-mono);
 
-  font-size: 0.48rem;
+  font-size: 0.7rem;
 }
 
 .error-links a {
@@ -308,7 +308,7 @@
 
   font-family: var(--font-mono);
 
-  font-size: 0.48rem;
+  font-size: 0.7rem;
 
   transition: color var(--transition-normal);
 }
@@ -391,7 +391,7 @@
   }
 
   .terminal-line {
-    font-size: 0.46rem;
+    font-size: 0.7rem;
   }
 
   .error-actions {

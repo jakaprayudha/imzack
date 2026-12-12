@@ -4,7 +4,6 @@
    ========================================================= */
 
 document.addEventListener("DOMContentLoaded", async () => {
-  console.log("Zack Portfolio initializing...");
 
   /*
    * Detect current page location
@@ -19,18 +18,11 @@ document.addEventListener("DOMContentLoaded", async () => {
   const BASE_PATH = window.location.pathname.includes("/pages/") ? "../" : "";
 
   /* =====================================================
-       LOAD COMPONENTS FIRST
+       PAGE CONTENT FIRST
+       These only touch markup already in the page, so they
+       run immediately instead of waiting on component fetches
+       (otherwise .fade-up content stays invisible meanwhile).
        ===================================================== */
-
-  await loadComponents(BASE_PATH);
-
-  /* =====================================================
-       INITIALIZE APPLICATION
-       ===================================================== */
-
-  if (typeof initNavbar === "function") {
-    initNavbar();
-  }
 
   if (typeof initAnimations === "function") {
     initAnimations();
@@ -53,12 +45,21 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
 
   /* =====================================================
+       SHARED COMPONENTS (navbar, footer, social links)
+       ===================================================== */
+
+  await loadComponents(BASE_PATH);
+
+  if (typeof initNavbar === "function") {
+    initNavbar();
+  }
+
+  /* =====================================================
        CURRENT YEAR
        ===================================================== */
 
   initCurrentYear();
 
-  console.log("Zack Portfolio initialized.");
 });
 
 /* =========================================================
@@ -67,24 +68,21 @@ document.addEventListener("DOMContentLoaded", async () => {
 
 async function loadComponents(BASE_PATH) {
   const components = {
-    "component-loader": `${BASE_PATH}components/loader.html`,
-
     "component-navbar": `${BASE_PATH}components/navbar.html`,
 
     "component-footer": `${BASE_PATH}components/footer.html`,
   };
 
   /*
-   * Load main components
+   * Load main components in parallel.
+   * Containers missing on a page are skipped (no request made).
    */
 
-  for (const [elementId, componentPath] of Object.entries(components)) {
+  const loadOne = async ([elementId, componentPath]) => {
     const container = document.getElementById(elementId);
 
     if (!container) {
-      console.warn(`Container #${elementId} tidak ditemukan.`);
-
-      continue;
+      return;
     }
 
     try {
@@ -94,19 +92,17 @@ async function loadComponents(BASE_PATH) {
         throw new Error(`HTTP ${response.status}`);
       }
 
-      const html = await response.text();
-
-      container.innerHTML = html;
-
-      console.log(`✓ Component loaded: ${componentPath}`);
+      container.innerHTML = await response.text();
     } catch (error) {
       console.error(`✕ Failed loading component: ${componentPath}`, error);
     }
-  }
+  };
+
+  await Promise.all(Object.entries(components).map(loadOne));
 
   /*
-   * Load social links AFTER
-   * navbar/footer/components exist
+   * Social links can live inside navbar/footer,
+   * so they are injected after those exist.
    */
 
   await loadSocialLinks(BASE_PATH);
@@ -136,7 +132,6 @@ async function loadSocialLinks(BASE_PATH) {
       container.innerHTML = html;
     });
 
-    console.log("✓ Social links loaded");
   } catch (error) {
     console.error("✕ Failed loading social-links.html", error);
   }

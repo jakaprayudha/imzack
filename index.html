@@ -26,6 +26,26 @@
 
     <title>Zack — Software Engineer</title>
 
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+
+    <!-- Social sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Zack — Software Engineer" />
+    <meta
+      property="og:description"
+      content="Software Engineer building intelligent systems, AI-powered solutions, and enterprise digital products."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Hero image: start downloading before CSS/JS -->
+    <link
+      rel="preload"
+      as="image"
+      href="assets/img/profile/profile.webp"
+      type="image/webp"
+      fetchpriority="high"
+    />
+
     <!-- =====================================================
          Fonts
          ===================================================== -->
@@ -51,16 +71,40 @@
 
     <link rel="stylesheet" href="assets/css/animations.css" />
 
+    <link rel="stylesheet" href="assets/css/projects.css" />
+
     <link rel="stylesheet" href="assets/css/responsive.css" />
+
+
+    <!-- Structured data for search engines -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Zack",
+        "jobTitle": "Software Engineer",
+        "description": "Software Engineer building intelligent systems, AI-powered solutions, and enterprise digital products.",
+        "email": "mailto:hello@imzack.id",
+        "address": { "@type": "PostalAddress", "addressCountry": "ID" },
+        "knowsAbout": ["Software Engineering", "Artificial Intelligence", "System Architecture", "Healthcare Technology", "IoT"],
+        "sameAs": [
+          "https://github.com/jakaprayudha",
+          "https://id.linkedin.com/in/jaka-prayudha-9b61b0195",
+          "https://www.instagram.com/im.zack.dev/",
+          "https://youtube.com/jakaprayudha"
+        ]
+      }
+    </script>
+
+    <!-- JavaScript (deferred: never blocks rendering) -->
+    <script src="assets/js/navbar.js" defer></script>
+    <script src="assets/js/animation.js" defer></script>
+    <script src="assets/js/counter.js" defer></script>
+    <script src="assets/js/image-skeleton.js" defer></script>
+    <script src="assets/js/app.js" defer></script>
   </head>
 
   <body>
-    <!-- =====================================================
-         PAGE LOADER
-         ===================================================== -->
-
-    <div id="component-loader"></div>
-
     <!-- =====================================================
          NAVBAR
          ===================================================== -->
@@ -86,7 +130,7 @@
             <div class="hero-status fade-up">
               <span class="status-dot"></span>
 
-              <span> SOFTWARE ENGINEER </span>
+              <span> SOFTWARE ENGINEER · INDONESIA </span>
             </div>
 
             <h1 class="hero-title fade-up">
@@ -136,8 +180,11 @@
 
               <div class="hero-image-frame">
                 <img
-                  src="assets/img/profile/profile.png"
+                  src="assets/img/profile/profile.webp"
                   alt="Zack — Software Engineer"
+                  width="720"
+                  height="856"
+                  fetchpriority="high"
                   decoding="async"
                 />
               </div>
@@ -202,36 +249,110 @@
 
           <div class="profile-stats grid grid-4">
             <div class="stat-card card fade-up">
-              <span class="stat-number" data-counter="14" data-suffix="+">
-                0
-              </span>
+              <span class="stat-number" data-counter="14" data-suffix="+">14+</span>
 
               <span class="stat-label"> Years Experience </span>
             </div>
 
             <div class="stat-card card fade-up">
-              <span class="stat-number" data-counter="1385" data-suffix="+">
-                0
-              </span>
+              <span class="stat-number" data-counter="1385" data-suffix="+">1385+</span>
 
               <span class="stat-label"> Projects </span>
             </div>
 
             <div class="stat-card card fade-up">
-              <span class="stat-number" data-counter="45" data-suffix="+">
-                0
-              </span>
+              <span class="stat-number" data-counter="45" data-suffix="+">45+</span>
 
               <span class="stat-label"> Systems Built </span>
             </div>
 
             <div class="stat-card card fade-up">
-              <span class="stat-number" data-counter="32" data-suffix="+">
-                0
-              </span>
+              <span class="stat-number" data-counter="32" data-suffix="+">32+</span>
 
               <span class="stat-label"> Technologies </span>
             </div>
+          </div>
+
+          <!-- Experience & credentials (summary of pages/about.html) -->
+
+          <div class="credentials-grid">
+            <article class="credential-card card fade-up">
+              <span class="credential-label">Leadership Roles</span>
+
+              <ul class="credential-list">
+                <li>
+                  <strong>CEO</strong>
+                  <span>PT. Nusa Tirta Teknologi</span>
+                </li>
+                <li>
+                  <strong>CTO</strong>
+                  <span>PT. King Global Solution</span>
+                </li>
+                <li>
+                  <strong>CEO</strong>
+                  <span>CV. Indotech Discovery Solutions</span>
+                </li>
+                <li>
+                  <strong>Dosen</strong>
+                  <span>STMIK Triguna Dharma</span>
+                </li>
+              </ul>
+
+              <a href="pages/about.html#experience" class="project-link">
+                All 12 roles →
+              </a>
+            </article>
+
+            <article class="credential-card card fade-up">
+              <span class="credential-label">Government Engagement</span>
+
+              <ul class="credential-list">
+                <li>
+                  <strong>Tenaga Ahli</strong>
+                  <span>Dinas Pendidikan Prov. Sumatera Utara</span>
+                </li>
+                <li>
+                  <strong>Tenaga Ahli</strong>
+                  <span>Dinas Ketenagakerjaan Prov. Sumatera Utara</span>
+                </li>
+                <li>
+                  <strong>Tenaga Ahli</strong>
+                  <span>UPTD RSU Haji Medan</span>
+                </li>
+                <li>
+                  <strong>Tenaga Ahli</strong>
+                  <span>Bappeda Kab. Serdang Bedagai &amp; Diskominfo Kab. Batu Bara</span>
+                </li>
+              </ul>
+
+              <a href="pages/about.html#engagement" class="project-link">
+                View engagements →
+              </a>
+            </article>
+
+            <article class="credential-card card fade-up">
+              <span class="credential-label">Certifications</span>
+
+              <div class="credential-badges">
+                <span>CISA</span>
+                <span>CISM</span>
+                <span>CRISC</span>
+                <span>CGEIT</span>
+                <span>CDPSE</span>
+                <span>CEH</span>
+                <span>MTCNA</span>
+                <span>MTA</span>
+                <span>CEEP</span>
+                <span>CAP</span>
+                <span>CET</span>
+                <span>ITCA</span>
+              </div>
+
+              <div class="credential-highlight">
+                <strong>890+</strong>
+                <span>clients have trusted the solutions I build</span>
+              </div>
+            </article>
           </div>
         </div>
       </section>
@@ -364,37 +485,119 @@
             </p>
           </div>
 
-          <!-- Project Filters -->
+          <!-- Featured projects (not duplicated in Products below) -->
 
-          <div class="project-filters fade-up" data-project-filters>
-            <button type="button" class="filter-btn" data-filter="all">
-              All
-            </button>
+          <div class="projects-page-grid">
+            <article class="project-showcase-card card fade-up">
+              <div class="project-showcase-image">
+                <img
+                  src="assets/img/projects/simrs.webp"
+                  alt="SIMRS — project preview"
+                  width="1200"
+                  height="800"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
 
-            <button type="button" class="filter-btn" data-filter="AI">
-              AI
-            </button>
+              <div class="project-showcase-content">
+                <div class="project-showcase-meta">
+                  <span>Healthcare</span>
+                  <span>01</span>
+                </div>
 
-            <button type="button" class="filter-btn" data-filter="Healthcare">
-              Healthcare
-            </button>
+                <h3>SIMRS</h3>
 
-            <button type="button" class="filter-btn" data-filter="Enterprise">
-              Enterprise
-            </button>
+                <p>
+                  Integrated hospital information system supporting healthcare operations, clinical workflows, and digital medical services.
+                </p>
 
-            <button type="button" class="filter-btn" data-filter="IoT">
-              IoT
-            </button>
-          </div>
+                <div class="project-tags">
+                  <span>Healthcare</span>
+                  <span>RME</span>
+                  <span>Integration</span>
+                  <span>Enterprise</span>
+                </div>
 
-          <!-- Projects -->
+                <a href="pages/project-detail.html?project=simrs" class="project-link project-showcase-link">
+                  View Project →
+                </a>
+              </div>
+            </article>
 
-          <div class="projects-grid grid grid-3" data-projects>
-            <!--
-                        Projects are loaded dynamically
-                        from data/projects.json
-                    -->
+            <article class="project-showcase-card card fade-up">
+              <div class="project-showcase-image">
+                <img
+                  src="assets/img/projects/iot-monitoring.webp"
+                  alt="IoT Monitoring Platform — project preview"
+                  width="1200"
+                  height="800"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+
+              <div class="project-showcase-content">
+                <div class="project-showcase-meta">
+                  <span>IoT</span>
+                  <span>02</span>
+                </div>
+
+                <h3>IoT Monitoring Platform</h3>
+
+                <p>
+                  Internet of Things solution connecting sensors, devices, monitoring systems, and real-time dashboards.
+                </p>
+
+                <div class="project-tags">
+                  <span>IoT</span>
+                  <span>ESP8266</span>
+                  <span>Sensors</span>
+                  <span>Dashboard</span>
+                </div>
+
+                <a href="pages/project-detail.html?project=iot" class="project-link project-showcase-link">
+                  View Project →
+                </a>
+              </div>
+            </article>
+
+            <article class="project-showcase-card card fade-up">
+              <div class="project-showcase-image">
+                <img
+                  src="assets/img/projects/erp.webp"
+                  alt="Enterprise Digital Platform — project preview"
+                  width="1200"
+                  height="800"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+
+              <div class="project-showcase-content">
+                <div class="project-showcase-meta">
+                  <span>Enterprise</span>
+                  <span>03</span>
+                </div>
+
+                <h3>Enterprise Digital Platform</h3>
+
+                <p>
+                  Integrated platform connecting business processes, applications, data, and enterprise services.
+                </p>
+
+                <div class="project-tags">
+                  <span>Enterprise</span>
+                  <span>API</span>
+                  <span>Integration</span>
+                  <span>Analytics</span>
+                </div>
+
+                <a href="pages/project-detail.html?project=enterprise" class="project-link project-showcase-link">
+                  View Project →
+                </a>
+              </div>
+            </article>
           </div>
 
           <div class="section-action fade-up">
@@ -569,14 +772,16 @@
             </p>
           </div>
 
-          <div class="products-grid grid grid-3">
+          <div class="products-grid grid grid-4">
             <!-- Medicine AI -->
 
             <article class="product-card card fade-up">
               <div class="product-image">
                 <img
-                  src="assets/img/products/medicine.png"
+                  src="assets/img/products/medicine.webp"
                   alt="Medicine AI"
+                  width="1200"
+                  height="800"
                   loading="lazy"
                   decoding="async"
                 />
@@ -591,7 +796,7 @@
                   Enterprise AI platform for intelligent healthcare systems.
                 </p>
 
-                <a href="pages/products.html" class="project-link">
+                <a href="pages/project-detail.html?project=medicine-ai" class="project-link">
                   Explore Product →
                 </a>
               </div>
@@ -602,8 +807,10 @@
             <article class="product-card card fade-up">
               <div class="product-image">
                 <img
-                  src="assets/img/products/medisafe.png"
+                  src="assets/img/products/medisafe.webp"
                   alt="Medisafe"
+                  width="1200"
+                  height="800"
                   loading="lazy"
                   decoding="async"
                 />
@@ -618,7 +825,7 @@
                   Digital healthcare platform for clinics and Puskesmas.
                 </p>
 
-                <a href="pages/products.html" class="project-link">
+                <a href="pages/project-detail.html?project=medisafe" class="project-link">
                   Explore Product →
                 </a>
               </div>
@@ -629,8 +836,10 @@
             <article class="product-card card fade-up">
               <div class="product-image">
                 <img
-                  src="assets/img/products/fusionledger.png"
+                  src="assets/img/products/fusionledger.webp"
                   alt="FusionLedger"
+                  width="1200"
+                  height="800"
                   loading="lazy"
                   decoding="async"
                 />
@@ -645,7 +854,7 @@
                   Enterprise financial intelligence and accounting platform.
                 </p>
 
-                <a href="pages/products.html" class="project-link">
+                <a href="pages/project-detail.html?project=fusionledger" class="project-link">
                   Explore Product →
                 </a>
               </div>
@@ -658,8 +867,10 @@
             <article class="product-card card fade-up">
               <div class="product-image">
                 <img
-                  src="assets/img/products/koravo.png"
+                  src="assets/img/products/koravo.webp"
                   alt="Koravo Digital Marketplace"
+                  width="1200"
+                  height="800"
                   loading="lazy"
                   decoding="async"
                 />
@@ -675,7 +886,7 @@
                   delivering professional digital products and resources.
                 </p>
 
-                <a href="pages/products.html" class="project-link">
+                <a href="pages/project-detail.html?project=koravo" class="project-link">
                   Explore Product →
                 </a>
               </div>
@@ -720,7 +931,7 @@
               <p>Understanding data before building intelligence.</p>
 
               <a href="pages/articles.html" class="project-link">
-                Read Article →
+                View in Journal →
               </a>
             </article>
 
@@ -732,7 +943,7 @@
               <p>From business requirements to scalable architecture.</p>
 
               <a href="pages/articles.html" class="project-link">
-                Read Article →
+                View in Journal →
               </a>
             </article>
 
@@ -744,7 +955,7 @@
               <p>Engineering technology for complex healthcare workflows.</p>
 
               <a href="pages/articles.html" class="project-link">
-                Read Article →
+                View in Journal →
               </a>
             </article>
           </div>
@@ -797,24 +1008,5 @@
 
     <div id="component-footer"></div>
 
-    <!-- =====================================================
-         JavaScript
-         ===================================================== -->
-
-    <script src="assets/js/navbar.js"></script>
-
-    <script src="assets/js/animation.js"></script>
-
-    <script src="assets/js/counter.js"></script>
-
-    <script src="assets/js/projects.js"></script>
-
-    <script src="assets/js/filter.js"></script>
-
-    <script src="assets/js/contact.js"></script>
-
-    <script src="assets/js/image-skeleton.js"></script>
-
-    <script src="assets/js/app.js"></script>
   </body>
 </html>
