@@ -50,6 +50,10 @@
     <!-- JavaScript (deferred: never blocks rendering) -->
     <script src="../assets/js/navbar.js" defer></script>
     <script src="../assets/js/animation.js" defer></script>
+    <script src="../assets/js/sinta-data.js" defer></script>
+    <script src="../assets/js/sinta.js" defer></script>
+    <script src="../assets/js/publications-data.js" defer></script>
+    <script src="../assets/js/publications.js" defer></script>
     <script src="../assets/js/app.js" defer></script>
   </head>
 
@@ -94,6 +98,11 @@
               <a href="#research-list" class="btn btn-primary">
                 Explore Research
 
+                <span>↓</span>
+              </a>
+
+              <a href="#publications" class="btn btn-outline">
+                Publications
                 <span>↓</span>
               </a>
 
@@ -292,10 +301,14 @@
               </div>
 
               <div class="research-item-action">
-                <a href="articles.html" class="project-link">
-                  Read Study
+                <a
+                  href="#publications"
+                  data-pub-topic="ai"
+                  class="project-link"
+                >
+                  Related Publications
 
-                  <span>→</span>
+                  <span>↓</span>
                 </a>
               </div>
             </article>
@@ -335,10 +348,14 @@
               </div>
 
               <div class="research-item-action">
-                <a href="articles.html" class="project-link">
-                  Read Study
+                <a
+                  href="#publications"
+                  data-pub-topic="health"
+                  class="project-link"
+                >
+                  Related Publications
 
-                  <span>→</span>
+                  <span>↓</span>
                 </a>
               </div>
             </article>
@@ -377,10 +394,14 @@
               </div>
 
               <div class="research-item-action">
-                <a href="articles.html" class="project-link">
-                  Read Study
+                <a
+                  href="#publications"
+                  data-pub-topic="dss"
+                  class="project-link"
+                >
+                  Related Publications
 
-                  <span>→</span>
+                  <span>↓</span>
                 </a>
               </div>
             </article>
@@ -419,13 +440,96 @@
               </div>
 
               <div class="research-item-action">
-                <a href="articles.html" class="project-link">
-                  Read Study
+                <a
+                  href="#publications"
+                  data-pub-topic="iot"
+                  class="project-link"
+                >
+                  Related Publications
 
-                  <span>→</span>
+                  <span>↓</span>
                 </a>
               </div>
             </article>
+          </div>
+
+          <!-- SINTA profile — rendered by assets/js/sinta.js -->
+
+          <div class="sinta-card" id="sinta" data-sinta></div>
+
+          <!-- Publications (Google Scholar) — rendered by assets/js/publications.js -->
+
+          <div class="publications" id="publications" data-publications>
+            <div class="publications-header">
+              <div>
+                <span class="section-label"> Publications </span>
+
+                <h3 class="publications-title">
+                  Published <span class="text-gradient">Research.</span>
+                </h3>
+
+                <p class="publications-description">
+                  Journal articles and papers by Jaka Prayudha, from Google
+                  Scholar. Click a title to open its citation page.
+                </p>
+              </div>
+
+              <div class="publications-stats" data-pub-stats></div>
+            </div>
+
+            <div class="publications-toolbar">
+              <div class="pub-topics" data-pub-topics></div>
+
+              <div class="pub-controls">
+                <label class="pub-search">
+                  <span class="sr-only">Search publications</span>
+                  <input
+                    type="search"
+                    placeholder="Search title, author, journal…"
+                    data-pub-search
+                  />
+                </label>
+
+                <label>
+                  <span class="sr-only">Filter by year</span>
+                  <select data-pub-year></select>
+                </label>
+
+                <label>
+                  <span class="sr-only">Sort publications</span>
+                  <select data-pub-sort>
+                    <option value="year">Newest first</option>
+                    <option value="citations">Most cited</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+
+            <p class="pub-summary" data-pub-summary aria-live="polite"></p>
+
+            <ol class="pub-list" data-pub-list>
+              <noscript>
+                <li class="pub-empty">
+                  Enable JavaScript to browse publications, or view them on
+                  <a href="https://scholar.google.co.id/citations?user=ILZ-VPEAAAAJ&amp;hl=id">Google Scholar</a>.
+                </li>
+              </noscript>
+            </ol>
+
+            <div class="publications-footer">
+              <button type="button" class="btn btn-outline" data-pub-more hidden>
+                Show more
+              </button>
+
+              <a
+                href="https://scholar.google.co.id/citations?user=ILZ-VPEAAAAJ&amp;hl=id"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-link"
+              >
+                Full profile on Google Scholar ↗
+              </a>
+            </div>
           </div>
         </div>
       </section>
