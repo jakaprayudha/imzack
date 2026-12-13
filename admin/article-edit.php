@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 require __DIR__ . '/_layout.php';
+require_once dirname(__DIR__) . '/cms/ai.php';
 require_once dirname(__DIR__) . '/cms/images.php';
 require_login();
 
@@ -120,6 +121,43 @@ render_flash();
   <input type="hidden" name="id" value="<?= (int) ($article['id'] ?? 0) ?>">
 
   <div class="editor-main">
+    <details class="ai-panel" data-ai-panel <?= $article ? '' : 'open' ?>>
+      <summary>✨ Generate draft with AI <span class="muted small">— Claude</span></summary>
+<?php if (!ai_configured()): ?>
+      <p class="muted small ai-setup">
+        Add your Claude API key on the <a href="account.php#ai">Account page</a> to enable this.
+      </p>
+<?php else: ?>
+      <div class="ai-fields">
+        <label>Topic
+          <input type="text" data-ai="topic" maxlength="300" placeholder="e.g. Designing an audit trail for electronic medical records">
+        </label>
+        <label>Points to cover <small>(optional)</small>
+          <textarea data-ai="notes" rows="3" maxlength="3000" placeholder="Key ideas, your experience, audience, examples to include…"></textarea>
+        </label>
+        <div class="ai-row">
+          <label>Language
+            <select data-ai="language">
+              <option value="en">English</option>
+              <option value="id">Bahasa Indonesia</option>
+            </select>
+          </label>
+          <label>Length
+            <select data-ai="length">
+              <option value="short">Short (~600 words)</option>
+              <option value="medium" selected>Medium (~1,000 words)</option>
+              <option value="long">Long (~1,800 words)</option>
+            </select>
+          </label>
+        </div>
+        <div class="ai-actions">
+          <button type="button" class="btn btn-primary" data-ai-generate>Generate draft</button>
+          <span class="muted small" data-ai-status>Fills in title, excerpt, content, tags and category. Review before publishing.</span>
+        </div>
+      </div>
+<?php endif; ?>
+    </details>
+
     <input class="title-input" type="text" name="title" placeholder="Article title" required
            value="<?= e($a['title']) ?>" data-slug-source>
 

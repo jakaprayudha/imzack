@@ -132,6 +132,86 @@
   }
 
   /* ---------------------------------------------------------
+     AI draft (Claude) — fills the form, never saves by itself
+     --------------------------------------------------------- */
+
+  const aiButton = form.querySelector("[data-ai-generate]");
+  if (aiButton) {
+    const field = (name) => form.querySelector(`[data-ai="${name}"]`);
+    const status = form.querySelector("[data-ai-status]");
+    const setStatus = (text, isError = false) => {
+      status.textContent = text;
+      status.classList.toggle("ai-error", isError);
+    };
+
+    aiButton.addEventListener("click", async () => {
+      const topic = field("topic").value.trim();
+      if (topic.length < 5) {
+        setStatus("Describe the topic in a few words first.", true);
+        field("topic").focus();
+        return;
+      }
+
+      const title = form.querySelector('[name="title"]');
+      const hasContent = title.value.trim() !== "" || (quill && quill.getLength() > 1);
+      if (hasContent && !confirm("Replace the current title, excerpt, content and tags with an AI draft?")) {
+        return;
+      }
+
+      const body = new FormData();
+      body.append("topic", topic);
+      body.append("notes", field("notes").value);
+      body.append("language", field("language").value);
+      body.append("length", field("length").value);
+      body.append("category", form.querySelector('[name="category"]').value);
+
+      aiButton.disabled = true;
+      const started = Date.now();
+      const tick = setInterval(() => {
+        setStatus(`Claude is writing… ${Math.round((Date.now() - started) / 1000)}s (usually 30–90s)`);
+      }, 1000);
+      setStatus("Claude is writing…");
+
+      try {
+        const response = await fetch("ai-generate.php", {
+          method: "POST",
+          headers: { "X-CSRF-Token": csrf },
+          body,
+        });
+        const text = await response.text();
+        let result;
+        try {
+          result = JSON.parse(text);
+        } catch {
+          throw new Error(text.slice(0, 200) || `HTTP ${response.status}`);
+        }
+        if (!response.ok || !result.draft) throw new Error(result.error || "Generation failed");
+
+        const d = result.draft;
+        title.value = d.title;
+        form.querySelector('[name="excerpt"]').value = d.excerpt;
+        form.querySelector('[name="tags"]').value = d.tags;
+        form.querySelector('[name="category"]').value = d.category;
+        if (quill) {
+          quill.setContents([], "silent");
+          quill.clipboard.dangerouslyPasteHTML(0, d.content, "user");
+          quill.setSelection(0, 0, "silent");
+        }
+        title.dispatchEvent(new Event("input", { bubbles: true }));
+        dirty = true;
+        setStatus("Draft ready ✓ — review and edit it, then Save. It stays a draft until you publish.");
+        form.querySelector("[data-ai-panel]").open = false;
+        title.scrollIntoView({ behavior: "smooth", block: "center" });
+      } catch (error) {
+        setStatus(error.message, true);
+      } finally {
+        clearInterval(tick);
+        aiButton.disabled = false;
+      }
+    });
+  }
+
+  /* ---------------------------------------------------------
      Image field preview
      --------------------------------------------------------- */
 

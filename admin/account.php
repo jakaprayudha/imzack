@@ -3,11 +3,27 @@
 declare(strict_types=1);
 
 require __DIR__ . '/_layout.php';
+require_once dirname(__DIR__) . '/cms/ai.php';
 require_login();
 
 $error = '';
+$aiError = '';
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['form'] ?? '') === 'ai') {
+    verify_csrf();
+    $key = trim((string) ($_POST['api_key'] ?? ''));
+    if (isset($_POST['remove'])) {
+        ai_save_key('');
+        flash('Claude API key removed.');
+        redirect('account.php');
+    } elseif (!preg_match('/^sk-ant-[A-Za-z0-9_\-]{20,}$/', $key)) {
+        $aiError = 'That does not look like a Claude API key (it starts with "sk-ant-").';
+    } else {
+        ai_save_key($key);
+        flash('Claude API key saved. You can now generate drafts in the article editor.');
+        redirect('account.php');
+    }
+} elseif ($_SERVER['REQUEST_METHOD'] === 'POST') {
     verify_csrf();
     $account = admin_account();
     $current = (string) ($_POST['current'] ?? '');
@@ -54,6 +70,35 @@ render_flash();
       <input type="password" name="current" required autocomplete="current-password">
     </label>
     <button type="submit" class="btn btn-primary">Save</button>
+  </form>
+</section>
+
+<section class="panel narrow" id="ai">
+  <h2>AI writing assistant (Claude)</h2>
+  <?php if ($aiError): ?><div class="notice notice-error"><?= e($aiError) ?></div><?php endif; ?>
+  <?php if (!ai_sdk_available()): ?>
+    <p class="notice notice-error">The Claude library is not installed on the server yet.</p>
+  <?php endif; ?>
+  <p class="muted small">
+    Used by “Generate with AI” in the article editor. Create a key in the
+    <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">Anthropic Console</a>
+    (billed to your Console account). The key is stored on the server outside the website folder and is never shown again.
+  </p>
+  <?php if (ai_key() !== ''): ?>
+    <p class="small">Current key: <code><?= e(ai_key_hint()) ?></code></p>
+  <?php endif; ?>
+  <form method="post" class="form-stack">
+    <?= csrf_field() ?>
+    <input type="hidden" name="form" value="ai">
+    <label><?= ai_key() !== '' ? 'Replace key' : 'Claude API key' ?>
+      <input type="password" name="api_key" placeholder="sk-ant-…" autocomplete="off" spellcheck="false">
+    </label>
+    <div class="row-buttons">
+      <button type="submit" class="btn btn-primary">Save key</button>
+      <?php if (ai_key() !== ''): ?>
+        <button type="submit" name="remove" value="1" class="btn btn-danger" formnovalidate>Remove key</button>
+      <?php endif; ?>
+    </div>
   </form>
 </section>
 <?php admin_footer();

@@ -8,3 +8,6 @@ imzack-data/
 *.sqlite-journal
 
 .DS_Store
+
+# Composer dependencies (installed on the server with composer install)
+cms/vendor/
