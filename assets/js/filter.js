@@ -13,8 +13,6 @@ function initProjectFilter() {
 
   const buttons = filterContainer.querySelectorAll("[data-filter]");
 
-  const projects = projectContainer.querySelectorAll("[data-category]");
-
   const emptyState = document.querySelector("[data-projects-empty]");
 
   buttons.forEach((button) => {
@@ -30,6 +28,8 @@ function initProjectFilter() {
       button.classList.add("active");
 
       let visibleCount = 0;
+
+      const projects = projectContainer.querySelectorAll("[data-category]");
 
       /* Filter projects */
 

@@ -1,0 +1,13 @@
+# User uploads: serve images only, never execute code.
+Options -Indexes -ExecCGI
+RemoveHandler .php .phtml .phar .php3 .php4 .php5 .php7 .php8 .pht
+RemoveType .php .phtml .phar .php3 .php4 .php5 .php7 .php8 .pht
+<FilesMatch "\.(?i:php\d?|phtml|phar|pht|cgi|pl|py|sh|html?|svg)$">
+  Require all denied
+</FilesMatch>
+<IfModule mod_php.c>
+  php_flag engine off
+</IfModule>
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+</IfModule>

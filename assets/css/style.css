@@ -3710,3 +3710,11 @@ ol {
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
+
+/* Empty state for CMS-rendered lists */
+.cms-empty {
+  grid-column: 1 / -1;
+  padding: var(--space-12) 0;
+  color: var(--color-text-muted);
+  text-align: center;
+}

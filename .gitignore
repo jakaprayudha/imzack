@@ -1,0 +1,10 @@
+# CMS uploads live only on the server
+uploads/*
+!uploads/.htaccess
+
+# Local CMS data (database, admin account) — never commit
+imzack-data/
+*.sqlite
+*.sqlite-journal
+
+.DS_Store

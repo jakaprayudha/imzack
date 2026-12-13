@@ -50,6 +50,7 @@
     <!-- JavaScript (deferred: never blocks rendering) -->
     <script src="../assets/js/navbar.js" defer></script>
     <script src="../assets/js/animation.js" defer></script>
+    <script src="../assets/js/cms-render.js" defer></script>
     <script src="../assets/js/app.js" defer></script>
   </head>
 
@@ -114,6 +115,7 @@
             </h2>
           </div>
 
+          <div data-cms-featured>
           <article class="featured-article fade-up">
             <div class="featured-article-visual">
               <div class="article-visual-grid">
@@ -162,6 +164,7 @@
               <span class="coming-soon">Full article coming soon</span>
             </div>
           </article>
+          </div>
         </div>
       </section>
 
@@ -224,7 +227,7 @@
                      ARTICLE GRID
                      ================================================= -->
 
-          <div class="articles-grid" data-articles>
+          <div class="articles-grid" data-articles data-cms="articles">
             <!-- =================================================
                          ARTICLE 01
                          ================================================= -->
@@ -556,13 +559,9 @@
           "[data-article-filters]",
         );
 
-        const articles = document.querySelectorAll(
-          "[data-articles] .article-card",
-        );
-
         const emptyState = document.querySelector("[data-articles-empty]");
 
-        if (!filterContainer || !articles.length) {
+        if (!filterContainer) {
           return;
         }
 
@@ -579,6 +578,10 @@
             button.classList.add("active");
 
             let visibleCount = 0;
+
+            const articles = document.querySelectorAll(
+              "[data-articles] .article-card",
+            );
 
             articles.forEach((article) => {
               const category = article.dataset.category;

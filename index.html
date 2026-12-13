@@ -102,6 +102,7 @@
     <script src="assets/js/animation.js" defer></script>
     <script src="assets/js/counter.js" defer></script>
     <script src="assets/js/image-skeleton.js" defer></script>
+    <script src="assets/js/cms-render.js" defer></script>
     <script src="assets/js/app.js" defer></script>
   </head>
 
@@ -406,7 +407,7 @@
 
           <!-- Featured projects (not duplicated in Products below) -->
 
-          <div class="projects-page-grid">
+          <div class="projects-page-grid" data-cms="home-projects">
             <article class="project-showcase-card card fade-up">
               <div class="project-showcase-image">
                 <img
@@ -438,7 +439,7 @@
                   <span>Enterprise</span>
                 </div>
 
-                <a href="pages/project-detail.html?project=simrs" class="project-link project-showcase-link">
+                <a href="pages/project.php?slug=simrs" class="project-link project-showcase-link">
                   View Project →
                 </a>
               </div>
@@ -475,7 +476,7 @@
                   <span>Dashboard</span>
                 </div>
 
-                <a href="pages/project-detail.html?project=iot" class="project-link project-showcase-link">
+                <a href="pages/project.php?slug=iot" class="project-link project-showcase-link">
                   View Project →
                 </a>
               </div>
@@ -512,7 +513,7 @@
                   <span>Analytics</span>
                 </div>
 
-                <a href="pages/project-detail.html?project=enterprise" class="project-link project-showcase-link">
+                <a href="pages/project.php?slug=enterprise" class="project-link project-showcase-link">
                   View Project →
                 </a>
               </div>
@@ -691,7 +692,7 @@
             </p>
           </div>
 
-          <div class="products-grid grid grid-4">
+          <div class="products-grid grid grid-4" data-cms="home-products">
             <!-- Medicine AI -->
 
             <article class="product-card card fade-up">
@@ -715,7 +716,7 @@
                   Enterprise AI platform for intelligent healthcare systems.
                 </p>
 
-                <a href="pages/project-detail.html?project=medicine-ai" class="project-link">
+                <a href="pages/project.php?slug=medicine-ai" class="project-link">
                   Explore Product →
                 </a>
               </div>
@@ -744,7 +745,7 @@
                   Digital healthcare platform for clinics and Puskesmas.
                 </p>
 
-                <a href="pages/project-detail.html?project=medisafe" class="project-link">
+                <a href="pages/project.php?slug=medisafe" class="project-link">
                   Explore Product →
                 </a>
               </div>
@@ -773,7 +774,7 @@
                   Enterprise financial intelligence and accounting platform.
                 </p>
 
-                <a href="pages/project-detail.html?project=fusionledger" class="project-link">
+                <a href="pages/project.php?slug=fusionledger" class="project-link">
                   Explore Product →
                 </a>
               </div>
@@ -805,7 +806,7 @@
                   delivering professional digital products and resources.
                 </p>
 
-                <a href="pages/project-detail.html?project=koravo" class="project-link">
+                <a href="pages/project.php?slug=koravo" class="project-link">
                   Explore Product →
                 </a>
               </div>
@@ -841,7 +842,7 @@
             </p>
           </div>
 
-          <div class="journal-grid grid grid-3">
+          <div class="journal-grid grid grid-3" data-cms="home-journal">
             <article class="journal-card card fade-up">
               <span class="journal-category"> AI </span>
 

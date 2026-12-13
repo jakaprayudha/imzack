@@ -13,6 +13,8 @@ Options -Indexes
   RewriteRule (^|/)\.(git|github)(/|$) - [R=404,L]
   RewriteRule ^scripts(/|$) - [R=404,L]
   RewriteRule ^(README|note)\.md$ - [R=404,L]
+  RewriteRule ^(cms|imzack-data)(/|$) - [R=404,L]
+  RewriteRule \.(sqlite|sqlite-journal)$ - [R=404,L]
 </IfModule>
 
 <FilesMatch "^\.">

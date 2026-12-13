@@ -937,3 +937,51 @@
     transition: none;
   }
 }
+
+/* =========================================================
+   CMS-RENDERED CARDS (assets/js/cms-render.js)
+   ========================================================= */
+
+.featured-article-visual.has-cover,
+.article-card-visual.has-cover {
+  padding: 0;
+  background: var(--color-bg-tertiary);
+}
+
+.featured-article-visual.has-cover img,
+.article-card-visual.has-cover img {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  transition: transform var(--transition-slow);
+}
+
+.article-card:hover .article-card-visual.has-cover img,
+.featured-article:hover .featured-article-visual.has-cover img {
+  transform: scale(1.04);
+}
+
+.article-card h3 a,
+.featured-article-content h3 a {
+  color: inherit;
+}
+
+.article-card h3 a:hover,
+.featured-article-content h3 a:hover {
+  color: var(--color-primary);
+}
+
+.featured-article-content .btn {
+  margin-top: 26px;
+}
+
+.article-link {
+  color: var(--color-primary);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+}
