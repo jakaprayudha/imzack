@@ -290,3 +290,15 @@ img.img-loaded {
     animation: none;
   }
 }
+
+/* Discreet admin entry in the footer */
+.footer-admin-link {
+  margin-left: var(--space-3);
+  padding-left: var(--space-3);
+  border-left: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+}
+
+.footer-admin-link:hover {
+  color: var(--color-primary);
+}
